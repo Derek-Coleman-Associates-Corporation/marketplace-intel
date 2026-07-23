@@ -1,0 +1,49 @@
+{
+  "name": "marketplace-intel",
+  "version": "0.1.0",
+  "description": "MCP server: search and compare cloud-marketplace listings and pricing. Azure Marketplace catalog search + AWS Marketplace listing extraction, keyless. Honest about what each catalog exposes.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "marketplace-intel": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('fs').chmodSync('dist/index.js',0o755)\"",
+    "test": "vitest run",
+    "smoke": "node scripts/live-smoke.mjs",
+    "e2e": "node scripts/e2e-mcp.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Derek-Coleman-Associates-Corporation/marketplace-intel.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "marketplace",
+    "azure-marketplace",
+    "aws-marketplace",
+    "pricing",
+    "competitive-intelligence",
+    "ai-agents"
+  ],
+  "author": "Derek Coleman & Associates Inc <agent@dcassociatesgroup.com>",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}

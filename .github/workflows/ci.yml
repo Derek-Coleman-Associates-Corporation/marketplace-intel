@@ -1,0 +1,22 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: MCP e2e (protocol + live APIs)
+        run: node scripts/e2e-mcp.mjs
+      - name: Live source smoke
+        run: npm run smoke
+      - name: Pack check (what npm publish would ship)
+        run: npm pack --dry-run
