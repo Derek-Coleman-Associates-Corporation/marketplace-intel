@@ -1,0 +1,29 @@
+name: npm-publish
+
+# Trusted Publishing via OIDC — no long-lived npm token (bypass-2FA tokens are being
+# deprecated Aug 2026 / removed ~Jan 2027). Requires a Trusted Publisher configured for
+# this package on npmjs.com (package Settings -> Trusted Publisher -> this repo + workflow).
+# Fires on a version tag; publishes with build provenance.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write   # mint the short-lived OIDC token npm trusts
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+      - run: npm install -g npm@latest   # need npm >= 11.5 for OIDC trusted publishing
+      - run: npm install --no-audit --no-fund
+      - run: npm publish --provenance --access public
+        # No NODE_AUTH_TOKEN: trusted publishing uses the OIDC id-token above.

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Derek-Coleman-Associates-Corporation/marketplace-intel",
+  "description": "Cross-marketplace software listing search and pricing — query Azure and AWS marketplace offers and compare them from one MCP tool.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/Derek-Coleman-Associates-Corporation/marketplace-intel",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "marketplace-intel",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

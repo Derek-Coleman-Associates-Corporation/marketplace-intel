@@ -1,5 +1,7 @@
 # marketplace-intel
 
+[![npm](https://img.shields.io/npm/v/marketplace-intel)](https://www.npmjs.com/package/marketplace-intel) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
 **MCP server for cloud-marketplace search, listings, and pricing comparison** —
 built for AI agents doing competitive intelligence, pricing research, or
 marketplace operations. From the team that runs 130+ listings across Azure,
